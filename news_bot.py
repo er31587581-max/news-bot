@@ -8,8 +8,10 @@ from email.utils import parsedate_to_datetime
 TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = os.environ["CHANNEL"]
 FEEDS = {
-    "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/",
     "The Verge": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+    "Ars Technica": "https://arstechnica.com/ai/feed/",
+    "AI News": "https://www.artificialintelligence-news.com/feed/",
+    "Google": "https://blog.google/technology/ai/rss/",
 }
 ATOM = "{http://www.w3.org/2005/Atom}"
 
@@ -30,7 +32,8 @@ def read_feed(source, url):
     return items
 
 
-since = datetime.now(timezone.utc) - timedelta(hours=24)
+hours = 72 if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" else 24
+since = datetime.now(timezone.utc) - timedelta(hours=hours)
 news = []
 for source, url in FEEDS.items():
     try:
