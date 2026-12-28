@@ -42,15 +42,14 @@ for source, url in FEEDS.items():
         print("Could not read", source, error)
 
 news.sort(reverse=True)
-if news:
-    text = "🤖 Today's AI news\n"
-    for date, title, link, source in news[:3]:
-        text += f"\n• {title.strip()} ({source})\n{link}\n"
+for date, title, link, source in news[:3]:
+    text = f"🤖 {title.strip()}\n\nSource: {source}\n{link}"
     data = json.dumps({"chat_id": CHANNEL, "text": text}).encode()
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
         data=data, headers={"Content-Type": "application/json"})
     urllib.request.urlopen(req, timeout=30)
-    print("Posted")
-else:
+    print("Posted", title)
+
+if not news:
     print("No new items")
