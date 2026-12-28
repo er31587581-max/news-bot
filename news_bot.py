@@ -41,7 +41,7 @@ def read_feed(source, url):
     return items
 
 
-hours = 72 if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" else 24
+hours = 72 if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" else 12
 since = datetime.now(timezone.utc) - timedelta(hours=hours)
 news = []
 for source, url in FEEDS.items():
@@ -52,7 +52,7 @@ for source, url in FEEDS.items():
 
 news.sort(reverse=True)
 for date, title, link, source in news[:3]:
-        text = f"{OPENERS.pop(random.randrange(len(OPENERS)))}\n\n{title.strip()}\n\nSource: {source}\n{link}"
+    text = f"{OPENERS.pop(random.randrange(len(OPENERS)))}\n\n{title.strip()}\n\nSource: {source}\n{link}"
     data = json.dumps({"chat_id": CHANNEL, "text": text}).encode()
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
