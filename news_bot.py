@@ -1,5 +1,6 @@
 import json
 import os
+import random
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -8,11 +9,19 @@ from email.utils import parsedate_to_datetime
 TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = os.environ["CHANNEL"]
 FEEDS = {
-    "The Verge": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-    "Ars Technica": "https://arstechnica.com/ai/feed/",
-    "AI News": "https://www.artificialintelligence-news.com/feed/",
-    "Google": "https://blog.google/technology/ai/rss/",
+    "The Verge": "https://www.theverge.com/rss/index.xml",
+    "Ars Technica": "https://feeds.arstechnica.com/arstechnica/index",
+    "Engadget": "https://www.engadget.com/rss.xml",
+    "BBC": "https://feeds.bbci.co.uk/news/technology/rss.xml",
 }
+OPENERS = [
+    "🔥 Hot in tech",
+    "👀 Did you see this?",
+    "⚡ Quick tech update",
+    "📱 Fresh from the tech world",
+    "🚀 New today",
+    "💡 Worth knowing",
+]
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
@@ -43,7 +52,7 @@ for source, url in FEEDS.items():
 
 news.sort(reverse=True)
 for date, title, link, source in news[:3]:
-    text = f"🤖 {title.strip()}\n\nSource: {source}\n{link}"
+        text = f"{OPENERS.pop(random.randrange(len(OPENERS)))}\n\n{title.strip()}\n\nSource: {source}\n{link}"
     data = json.dumps({"chat_id": CHANNEL, "text": text}).encode()
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
